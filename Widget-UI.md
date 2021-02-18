@@ -1,0 +1,48 @@
+Following the merge and release of https://github.com/biolab/orange-widget-base/pull/130, widgets will look a bit different.
+
+## Style Guidelines
+Up until now, when making a widget, you'd make a list of controls, slap a box on it, and put it in self.controlArea. We've now made some effort to establish visual consistency between widgets, adhering to the following guidelines as closely as possible. Herein, box refers to a group of controls, and frame refers to the use of the `box=None` kwarg in the orangewidget.gui library.
+
+- if a box of controls only has controls of one type (e.g., a list of checkboxes), don't put a frame on it (`gui.button(..., box=None)`)
+- if a box of controls has mixed controls (e.g., four comboboxes and a checkbox), put a frame on it, and give it a descriptive name (`gui.hBox(..., box='Good name')`)
+- don't use frames without names (avoid `gui.hBox(..., box=True)`); these render weird on Mac and some Linux window managers
+
+When making boxes of controls, if possible, don't mix control types. It makes margins/spacing on macOS not look as nice.
+
+For a better understanding of macOS rendering, see https://doc.qt.io/archives/qq/qq23-layouts.html. TL;DR: macOS adjusts spacing and margin between elements depending on their type and positioning. A complex control (e.g., labeled combobox) is implemented as a horizontal box. Because its understanding of control types is opaque, it uses a large margin, even though a label or a combobox margin would be smaller.
+
+## Refactoring to self.buttonsArea
+Widgets which don't show visualizations put all of their controls into self.controlArea. You might notice an increased bottom margin, like so:
+###### Before release | After release
+<p float="left">
+<img width="220" alt="Screenshot 2021-02-18 at 22 30 04" src="https://user-images.githubusercontent.com/24586651/108430216-ee7f7e80-7238-11eb-9c51-a490e8e1d542.png">
+<img width="220" alt="Screenshot 2021-02-18 at 22 30 51" src="https://user-images.githubusercontent.com/24586651/108430248-f9d2aa00-7238-11eb-8594-0fa2c59f0194.png">
+</p>
+
+That's because, at the bottom, there's now a buttonsArea.
+
+<img width="220" alt="boxes" src="https://user-images.githubusercontent.com/24586651/108431107-54b8d100-723a-11eb-9a96-6ac95277994e.png">
+
+This separation of self.controlArea and self.buttonsArea allows us to implement scrolling in widgets with a main area, while always showing the tools:
+
+<img width="600" alt="Screenshot 2021-02-18 at 22 52 03" src="https://user-images.githubusercontent.com/24586651/108432449-4a97d200-723c-11eb-9d40-08865eb065d0.png">
+
+self.buttonsArea also has a some left and right margin, so the controls at the bottom are nicer aligned:
+
+###### 🟢 table in self.controlArea, buttons in self.buttonsArea
+<img width="600" alt="Screenshot 2021-02-18 at 22 57 52" src="https://user-images.githubusercontent.com/24586651/108432720-c003a280-723c-11eb-8edf-646a512557a3.png">
+
+###### 🛑 all in self.controlArea
+<img width="600" alt="Screenshot 2021-02-18 at 22 57 47" src="https://user-images.githubusercontent.com/24586651/108432723-c134cf80-723c-11eb-9974-6e3ac9ca579c.png">
+
+To fix up Yahoo Finance, we have to move the Download button to self.buttonsArea.
+
+<img width="965" alt="Screenshot 2021-02-18 at 22 45 29" src="https://user-images.githubusercontent.com/24586651/108431612-03f5a800-723b-11eb-97b9-19dbe020fba1.png">
+
+###### Before our change | After our change
+<p float="left">
+<img width="220" alt="Screenshot 2021-02-18 at 22 30 51" src="https://user-images.githubusercontent.com/24586651/108430248-f9d2aa00-7238-11eb-8594-0fa2c59f0194.png">
+<img width="220" alt="Screenshot 2021-02-18 at 22 42 41" src="https://user-images.githubusercontent.com/24586651/108431336-a2cdd480-723a-11eb-8371-ded32bf52b7b.png">
+</p>
+
+Most of the changes needed to accommodate the new orange-widget-base will be as simple as this. For most widgets, you just move the auto_commit checkbox/button into the buttonsArea.
