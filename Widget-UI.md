@@ -7,6 +7,17 @@ Up until now, when making a widget, you'd make a list of controls, slap a box on
 - if a box of controls has mixed controls (e.g., four comboboxes and a checkbox), put a frame on it, and give it a descriptive name (`gui.hBox(..., box='Good name')`)
 - don't use frames without names (avoid `gui.hBox(..., box=True)`); these render weird on Mac and some Linux window managers
 
+###### 🟢 Correct
+
+<img width=340 alt="Screenshot 2021-02-19 at 01 12 31" src="https://user-images.githubusercontent.com/24586651/108442913-c9e2d100-724f-11eb-99fe-383e4ad833e6.png">
+
+###### 🛑 Wrong
+
+<p align="left">
+<img width=340 alt="Screenshot 2021-02-19 at 01 13 22" src="https://user-images.githubusercontent.com/24586651/108442911-c8b1a400-724f-11eb-9650-ff12a6b6e021.png">
+<img width=340 alt="Screenshot 2021-02-19 at 01 10 24" src="https://user-images.githubusercontent.com/24586651/108442916-ca7b6780-724f-11eb-931d-d33cb30e3e28.png">
+</p>
+
 When making boxes of controls, if possible, don't mix control types. It makes margins/spacing on macOS not look as nice.
 
 For a better understanding of macOS rendering, see https://doc.qt.io/archives/qq/qq23-layouts.html. TL;DR: macOS adjusts spacing and margin between elements depending on their type and positioning. A complex control (e.g., labeled combobox) is implemented as a horizontal box. Because its understanding of control types is opaque, it uses a large margin, even though a label or a combobox margin would be smaller.
