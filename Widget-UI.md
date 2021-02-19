@@ -57,3 +57,14 @@ To fix up Yahoo Finance, we have to move the Download button to self.buttonsArea
 </p>
 
 Most of the changes needed to accommodate the new orange-widget-base will be as simple as this. For most widgets, you just move the auto_commit checkbox/button into the buttonsArea.
+
+## Protips
+
+Unless you're a PyQt wizard, if you're setting custom spacings/margins, or setting magic kwargs like `addSpaceBefore=True`, you're probably doing something wrong. Keep it simple with the `gui` package. This comes with the bonus of your code being much more likely to not need future maintenance in case of deprecations/changes in behavior.
+
+self.buttonsArea is horizontal by default. If you want a vertical self.buttonsArea, set `buttons_area_orientation = Qt.Vertical`.
+
+We enable self.buttonsArea by default to encourage a visual standard across widgets. But some widgets don't need a self.buttonsArea. In this case, set the module level variable `buttons_area_orientation = None`.
+
+###### The Predictions widget sets `buttons_area_orientation = None`
+<img width="738" alt="Screenshot 2021-02-19 at 23 03 56" src="https://user-images.githubusercontent.com/24586651/108570864-c1010680-7306-11eb-86d1-3e9b1d2a6820.png">
