@@ -50,7 +50,7 @@ To fix up Yahoo Finance, we have to move the Download button to self.buttonsArea
 
 <img width="965" alt="Screenshot 2021-02-18 at 22 45 29" src="https://user-images.githubusercontent.com/24586651/108431612-03f5a800-723b-11eb-97b9-19dbe020fba1.png">
 
-###### Before our change | After our change
+###### 🛑 Before our change | 🟢 After our change
 <p float="left">
 <img width="220" alt="Screenshot 2021-02-18 at 22 30 51" src="https://user-images.githubusercontent.com/24586651/108430248-f9d2aa00-7238-11eb-8594-0fa2c59f0194.png">
 <img width="220" alt="Screenshot 2021-02-18 at 22 42 41" src="https://user-images.githubusercontent.com/24586651/108431336-a2cdd480-723a-11eb-8371-ded32bf52b7b.png">
@@ -68,3 +68,14 @@ We enable self.buttonsArea by default to encourage a visual standard across widg
 
 ###### The Predictions widget sets `buttons_area_orientation = None`
 <img width="738" alt="Screenshot 2021-02-19 at 23 03 56" src="https://user-images.githubusercontent.com/24586651/108570864-c1010680-7306-11eb-86d1-3e9b1d2a6820.png">
+
+Lastly, if you mix control types, set the `Qt.WA_LayoutUsesWidgetRect` attribute on elements in the box. It only makes a difference on Mac, when using complex controls. Notice the horizontal misalignment of the checkbox:
+
+###### 🛑 Without the attribute | 🟢 With the attribute
+
+<p float="left">
+<img width="394" alt="Screenshot 2021-02-26 at 09 37 30" src="https://user-images.githubusercontent.com/24586651/109283579-dac6b000-7816-11eb-9daf-d04fb4803deb.png">
+<img width="394" alt="Screenshot 2021-02-26 at 09 38 25" src="https://user-images.githubusercontent.com/24586651/109283567-d7cbbf80-7816-11eb-9704-9af5e576f5a8.png">
+</p>
+
+See https://doc.qt.io/archives/qq/qq23-layouts.html for more details on MacStyle in Qt.
