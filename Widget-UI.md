@@ -3,13 +3,17 @@ Following the merge and release of https://github.com/biolab/orange-widget-base/
 ## Style Guidelines
 Up until now, when making a widget, you'd make a list of controls, slap a box on it, and put it in self.controlArea. We've now made some effort to establish visual consistency between widgets, adhering to the following guidelines as closely as possible. Herein, box refers to a group of controls, and frame refers to the use of the `box=None` kwarg in the orangewidget.gui library.
 
+- if a box has a single labelled control, move the control's label into the box's label
 - if a box of controls only has controls of one type (e.g., a list of checkboxes), don't put a frame on it (`gui.button(..., box=None)`)
 - if a box of controls has mixed controls (e.g., four comboboxes and a checkbox), put a frame on it, and give it a descriptive name (`gui.hBox(..., box='Good name')`)
 - don't use frames without names (avoid `gui.hBox(..., box=True)`); these render weird on Mac and some Linux window managers
 
 ###### 🟢 Correct
 
+<p align="left">
 <img width=340 alt="Screenshot 2021-02-19 at 01 12 31" src="https://user-images.githubusercontent.com/24586651/108442913-c9e2d100-724f-11eb-99fe-383e4ad833e6.png">
+<img width="500" alt="Screenshot 2021-03-19 at 11 44 48" src="https://user-images.githubusercontent.com/24586651/111775326-84dea880-88a8-11eb-83cd-fce50e6d62e6.png">
+</p>
 
 ###### 🛑 Wrong
 
